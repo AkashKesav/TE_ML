@@ -1,0 +1,22 @@
+# Core Dependencies
+numpy>=1.21.0,<2.0
+pandas>=1.3.0
+matplotlib>=3.4.0
+
+# ML Libraries
+scikit-learn>=1.0.0
+xgboost>=1.6.0
+optuna>=3.0.0
+
+# PyTorch ecosystem (CPU-only to save space ~500MB instead of ~2GB+)
+torch>=2.0.0
+skorch>=0.15.0
+torchensemble>=0.2.0
+
+# Materials Science Libraries
+ase>=3.22.0
+CBFV>=1.1.0
+dscribe>=2.0.0
+
+# Required by dscribe
+sparse>=0.13.0

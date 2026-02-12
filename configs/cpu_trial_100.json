@@ -1,0 +1,42 @@
+{
+  "device": "cpu",
+  "data": {
+    "sample_size": 100
+  },
+  "optuna": {
+    "ml": {
+      "n_trials": 5,
+      "timeout": null,
+      "n_jobs": 1,
+      "show_progress_bar": false
+    },
+    "dl": {
+      "n_trials": 5,
+      "timeout": null,
+      "n_jobs": 1,
+      "show_progress_bar": false
+    }
+  },
+  "ml": {
+    "cv_folds": 3,
+    "n_jobs_cv": 1,
+    "n_jobs_model": 1,
+    "n_jobs_final": 1
+  },
+  "dl": {
+    "cv_folds": 2,
+    "tuning": {
+      "dnn_trials": 5,
+      "resnet_trials": 5,
+      "ffnn_trials": 5,
+      "boosting_trials": 3,
+      "bagging_trials": 3
+    },
+    "search": {
+      "epochs": [5, 30]
+    },
+    "ensemble_search": {
+      "epochs": [10, 40]
+    }
+  }
+}

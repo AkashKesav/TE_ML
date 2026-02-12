@@ -1,0 +1,102 @@
+{
+  "seed": 42,
+  "device": "auto",
+  "torch": {
+    "deterministic": false,
+    "benchmark": true
+  },
+  "optuna": {
+    "ml": {
+      "n_trials": 200,
+      "timeout": null,
+      "n_jobs": 1,
+      "sampler": "tpe",
+      "pruner": "median",
+      "warmup_steps": 10,
+      "show_progress_bar": false
+    },
+    "dl": {
+      "n_trials": 80,
+      "timeout": null,
+      "n_jobs": 1,
+      "sampler": "tpe",
+      "pruner": "median",
+      "warmup_steps": 10,
+      "show_progress_bar": false
+    }
+  },
+  "ml": {
+    "cv_folds": 8,
+    "cv_shuffle": true,
+    "cv_random_state": 42,
+    "n_jobs_cv": -1,
+    "n_jobs_model": -1,
+    "n_jobs_final": -1,
+    "rf_search": {
+      "n_estimators": [500, 3000],
+      "max_depth": [8, 80],
+      "min_samples_split": [2, 20],
+      "min_samples_leaf": [1, 8],
+      "max_features": ["sqrt", "log2", null],
+      "bootstrap": [true, false]
+    },
+    "xgb_search": {
+      "n_estimators": [500, 4000],
+      "learning_rate": [0.005, 0.2],
+      "max_depth": [3, 16],
+      "subsample": [0.6, 1.0],
+      "colsample_bytree": [0.6, 1.0],
+      "min_child_weight": [1, 15],
+      "gamma": [1e-8, 5.0],
+      "reg_alpha": [1e-8, 5.0],
+      "reg_lambda": [1e-8, 5.0]
+    }
+  },
+  "dl": {
+    "cv_folds": 5,
+    "cv_shuffle": true,
+    "batch_size": 32,
+    "valid_size": 0.2,
+    "stacking_val_size": 0.1,
+    "stacking_alpha": 1e-3,
+    "target_transform": "log1p",
+    "early_stopping": {
+      "patience": 20,
+      "threshold": 0.0
+    },
+    "tuning": {
+      "dnn_trials": 80,
+      "resnet_trials": 80,
+      "ffnn_trials": 80,
+      "boosting_trials": 30,
+      "bagging_trials": 30
+    },
+    "search": {
+      "layers": [2, 6],
+      "units": [64, 1024],
+      "dropout": [0.0, 0.4],
+      "lr": [5e-6, 5e-3],
+      "epochs": [30, 200],
+      "activation": ["ReLU", "LeakyReLU", "ELU", "GELU"],
+      "optimizer": ["Adam", "RMSprop"],
+      "criterion": ["MSELoss", "SmoothL1Loss"],
+      "resnet_blocks": [1, 4],
+      "weight_decay": [1e-6, 1e-2],
+      "batch_size": [16, 128]
+    },
+    "ensemble_search": {
+      "n_estimators": [10, 30],
+      "lr": [1e-5, 5e-3],
+      "epochs": [30, 150],
+      "optimizer": ["AdamW", "RMSprop"],
+      "criterion": ["MSELoss", "SmoothL1Loss"],
+      "scheduler": ["StepLR", "CosineAnnealingLR"],
+      "step_size": [5, 20],
+      "gamma_step": [0.05, 0.5],
+      "gamma_exp": [0.85, 0.99],
+      "t_max": [10, 150],
+      "eta_min": [1e-8, 1e-4]
+    },
+    "enable_boosting_bagging": true
+  }
+}
